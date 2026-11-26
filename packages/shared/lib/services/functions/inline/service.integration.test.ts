@@ -59,7 +59,9 @@ describe('inline functions', () => {
             name: 'inline',
             enabled: true,
             code: 'return 1;',
-            description: 'One'
+            description: 'One',
+            agentSessionId,
+            resultRecordId: created.resultRecordId
         });
         expect((await resolveFunctionByUuid({ environmentId: env.id, functionUuid: created.uuid })).unwrap()).toBeUndefined();
     });
