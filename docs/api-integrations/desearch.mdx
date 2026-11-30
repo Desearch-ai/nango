@@ -1,0 +1,48 @@
+---
+title: 'Desearch'
+sidebarTitle: 'Desearch'
+description: 'Integrate your application with the Desearch API'
+---
+
+## Quickstart
+
+Connect a Desearch account to Nango and search the web.
+
+<Steps>
+    <Step id="create-integration" title="Create the integration">
+        In Nango, open **Integrations**, select **Configure New Integration**, and choose **Desearch**.
+    </Step>
+    <Step id="connect-desearch" title="Connect Desearch">
+        Open **Connections**, select **Add Test Connection**, and enter your [Desearch API key](/api-integrations/desearch/how-to-obtain-your-desearch-api-key).
+
+        Connection verification runs a billable search. Your Desearch account must have sufficient credits.
+    </Step>
+    <Step id="search-web" title="Search the web">
+        Replace the placeholders with your Nango [Environment API key](/reference/backend/http-api/api-keys), integration ID, and connection ID:
+
+        ```bash
+        curl --request POST "https://api.nango.dev/proxy/search" \
+          --header "Authorization: Bearer <NANGO-API-KEY>" \
+          --header "Provider-Config-Key: <INTEGRATION-ID>" \
+          --header "Connection-Id: <CONNECTION-ID>" \
+          --header "Content-Type: application/json" \
+          --data '{"query":"Nango API integrations","count":10,"summary":false}'
+        ```
+
+        The response contains a `results` array with page titles, URLs, and highlights. Check the **Logs** tab in Nango to inspect the request.
+    </Step>
+    <Step id="implement-nango" title="Implement Nango in your app">
+        Follow the [quickstart](/getting-started/quickstart) to connect your users' accounts.
+    </Step>
+</Steps>
+
+## Integration guides
+
+- [How to obtain your Desearch API key](/api-integrations/desearch/how-to-obtain-your-desearch-api-key)
+- [Desearch search API reference](https://www.desearch.ai/docs/guide/apis/search-api)
+
+## Pre-built syncs and tools
+
+import PreBuiltUseCases from "/snippets/generated/desearch/PreBuiltUseCases.mdx"
+
+<PreBuiltUseCases />

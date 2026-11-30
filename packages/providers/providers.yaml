@@ -13202,6 +13202,33 @@ deputy:
     docs: https://nango.dev/docs/api-integrations/deputy
     setup_guide_url: https://nango.dev/docs/api-integrations/deputy/how-to-register-your-own-deputy-oauth-app
 
+desearch:
+    display_name: Desearch
+    categories:
+        - search
+        - dev-tools
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://api.desearch.ai
+        headers:
+            authorization: ${apiKey}
+            content-type: application/json
+        verification:
+            method: POST
+            endpoints:
+                - /search
+            data:
+                query: Nango
+                count: 10
+                summary: false
+    docs: https://nango.dev/docs/api-integrations/desearch
+    setup_guide_url: https://nango.dev/docs/api-integrations/desearch/how-to-obtain-your-desearch-api-key
+    credentials:
+        apiKey:
+            type: string
+            title: API Key
+            description: Your Desearch API key. Verifying the connection runs a billable search.
+
 desktime:
     display_name: DeskTime
     categories:
